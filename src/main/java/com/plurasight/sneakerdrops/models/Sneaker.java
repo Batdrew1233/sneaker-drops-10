@@ -1,9 +1,6 @@
 package com.plurasight.sneakerdrops.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Sneaker {
@@ -14,13 +11,17 @@ public class Sneaker {
     private double price;
     private int releaseYear;
 
+    @ManyToOne(optional = false)
+    private Brand brand;
+
     public Sneaker() {
     }
 
-    public Sneaker(String model, double price, int releaseYear) {
+    public Sneaker(String model, double price, int releaseYear,Brand brand) {
         this.model = model;
         this.price = price;
         this.releaseYear = releaseYear;
+        this.brand = brand;
     }
 
     public Long getId() {
@@ -53,5 +54,13 @@ public class Sneaker {
 
     public void setReleaseYear(int releaseYear) {
         this.releaseYear = releaseYear;
+    }
+
+    public Brand getBrand() {
+        return brand;
+    }
+
+    public void setBrand(Brand brand) {
+        this.brand = brand;
     }
 }
